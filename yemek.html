@@ -45,11 +45,21 @@ function week(){
 }
 let menu={},editing=false,ok=false;
 const PICS={};
+const GENERIC=[['mercimek','Mercimek çorbası'],['ezogelin','Ezogelin çorbası'],['tarhana','Tarhana'],['yayla','Yayla çorbası'],['fasulye','Kuru fasulye'],['barbunya','Barbunya'],['köfte','Köfte'],['tavuk','Tavuk eti'],['balık','Balık'],['nohut','Nohut'],['pilav','Pilav'],['makarna','Makarna'],['salata','Salata'],['dolma','Dolma'],['sarma','Sarma'],['börek','Börek'],['kebap','Kebap'],['ıspanak','Ispanak'],['patlıcan','Patlıcan'],['domates','Domates çorbası'],['çorba','Çorba']];
+async function thumb(q){
+  const j=await (await fetch('https://tr.wikipedia.org/w/api.php?origin=*&action=query&format=json&redirects=1&prop=pageimages&piprop=thumbnail&pilicense=any&pithumbsize=160&'+q)).json();
+  return Object.values(j.query?.pages||{}).sort((a,b)=>(a.index||0)-(b.index||0)).find(p=>p.thumbnail)?.thumbnail.source;
+}
 function pic(name){
-  const t=name.split(',')[0].trim();
-  return PICS[t]||=fetch('https://tr.wikipedia.org/w/api.php?origin=*&action=query&format=json&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=160&titles='+encodeURIComponent(t.charAt(0).toLocaleUpperCase('tr')+t.slice(1)))
-    .then(r=>r.json()).then(j=>Object.values(j.query.pages)[0].thumbnail?.source)
-    .catch(()=>{delete PICS[t]});
+  const t=name.split(',')[0].trim(),low=t.toLocaleLowerCase('tr');
+  return PICS[t]||=(async()=>{
+    const title=x=>'titles='+encodeURIComponent(x.charAt(0).toLocaleUpperCase('tr')+x.slice(1));
+    let src=await thumb(title(t));
+    const g=GENERIC.find(([k])=>low.includes(k));
+    if(!src&&g)src=await thumb(title(g[1]));
+    if(!src)src=await thumb('generator=search&gsrlimit=5&gsrsearch='+encodeURIComponent(t+' yemek'));
+    return src;
+  })().catch(()=>{delete PICS[t]});
 }
 function parse(text){
   const o={};
