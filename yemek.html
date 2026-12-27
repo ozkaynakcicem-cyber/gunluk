@@ -110,7 +110,7 @@ function week(){
 }
 let off=0,menu={},editing=false,ok=false;
 const PICS={};
-const GENERIC=[['mercimek','Mercimek çorbası'],['ezogelin','Ezogelin çorbası'],['tarhana','Tarhana'],['yayla','Yayla çorbası'],['fasulye','Kuru fasulye'],['barbunya','Barbunya'],['köfte','Köfte'],['tavuk','Tavuk eti'],['balık','Balık'],['nohut','Nohut'],['pilav','Pilav'],['makarna','Makarna'],['salata','Salata'],['dolma','Dolma'],['sarma','Sarma'],['börek','Börek'],['kebap','Kebap'],['ıspanak','Ispanak'],['patlıcan','Patlıcan'],['domates','Domates çorbası'],['çorba','Çorba']];
+const GENERIC=[['mercimek','Mercimek çorbası'],['ezogelin','Ezogelin çorbası'],['tarhana','Tarhana'],['yayla','Yayla çorbası'],['domates','Domates çorbası'],['kebab','Kebap'],['dolma','Dolma'],['sarma','Sarma'],['börek','Börek'],['kebap','Kebap'],['köfte','Köfte'],['pilav','Pilav'],['makarna','Makarna'],['salata','Salata'],['fasulye','Kuru fasulye'],['barbunya','Barbunya'],['tavuk','Tavuk eti'],['balık','Balık'],['nohut','Nohut'],['ıspanak','Ispanak'],['patlıcan','Patlıcan'],['çorba','Çorba']];
 async function thumb(q){
   const j=await (await fetch('https://tr.wikipedia.org/w/api.php?origin=*&action=query&format=json&redirects=1&prop=pageimages&piprop=thumbnail&pilicense=any&pithumbsize=160&'+q)).json();
   return Object.values(j.query?.pages||{}).sort((a,b)=>(a.index||0)-(b.index||0)).find(p=>p.thumbnail)?.thumbnail.source;
