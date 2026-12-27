@@ -2,8 +2,8 @@
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Yemek">
-<title>Akşam Yemeği</title>
+<meta name="apple-mobile-web-app-title" content="Menü">
+<title>Özkaynakcı Evi Menüsü</title>
 <style>
 :root{--bg:#eef1f7;--card:#fff;--text:#14171f;--sub:#687083;--accent:#2457d6}
 @media(prefers-color-scheme:dark){:root{--bg:#0b0d12;--card:#171a22;--text:#f1f3f8;--sub:#98a0b3;--accent:#7ea6ff}}
@@ -22,15 +22,50 @@ input{flex:1;min-width:0;font:16px system-ui;padding:8px;border-radius:10px;bord
 p{color:var(--sub);font-size:14px;padding:6px 2px}
 #save{display:block;width:100%;padding:15px;background:#2457d6;color:#fff;font-size:17px}
 [hidden]{display:none!important}
+
+:root{--bg:#f6efdf;--card:#fffaf0;--text:#3a2a1e;--sub:#7d6a58;--accent:#8e1f1f}
+body{font-family:Georgia,"Times New Roman",serif;background:var(--bg);color:var(--text)}
+body::before{content:"";display:block;height:8px;border-radius:8px;margin-bottom:14px;background:linear-gradient(90deg,#1f6b43 33%,#fff 33% 66%,#a8261f 66%)}
+header{flex-direction:column;align-items:stretch;text-align:center;gap:10px}
+h1{font-size:34px;color:#8e1f1f;font-style:italic;line-height:1.15}
+h1 small{display:block;font-size:13px;letter-spacing:4px;font-style:normal;color:#1f6b43;margin-top:6px}
+button{background:transparent;border:1px solid #8e1f1f;font-family:inherit}
+.card{border-radius:6px;border:3px double #b08d57;text-align:left}
+.card>b{display:block;text-align:center;font-size:18px;font-style:italic;color:#8e1f1f;border-bottom:1px solid #b08d5766;padding-bottom:8px;margin-bottom:4px}
+.today{background:#6f1d1b;color:#fff5e1;border-color:#e0bd7a}
+.today>b{color:#f4d593}
+.line a{font-size:18px;text-decoration:none;border-bottom:1px dotted currentColor;flex:0 1 auto;margin-right:auto}
+.line img{border-radius:50%;border:2px solid #b08d57}
+.line span{font-style:italic;opacity:.85}
+.line span small{display:block;font-size:11px;letter-spacing:1px;opacity:.75}
+#save{background:#1f6b43;color:#fff;border-radius:6px}
+p{text-align:center;font-style:italic}
+html{background:#14342b}
+body{background:transparent;color:#3a2a1e}
+h1{color:#f1d58a;font-style:normal;font-size:29px;letter-spacing:2px}
+h1 small{color:#f6efdf}
+button{color:#f1d58a;border-color:#c9a45c}
+.card{background:#fbf5e6;border-color:#c9a45c;box-shadow:0 8px 20px #0004}
+.card>b{color:#7b1e2b}
+.today{background:linear-gradient(150deg,#8a2232,#5c1020);color:#fff5e1;border-color:#f1d58a}
+.today>b{color:#f1d58a}
+p{color:#d9cfb4}
+#save{background:#c9a45c;color:#14342b}
+input{background:#fff;color:#3a2a1e}
 </style></head><body>
-<header><h1>Akşam Yemeği</h1><div><button id="reload">↻</button> <button id="edit">✏️ Düzenle</button></div></header>
+<header><h1 style="width:100%"><svg viewBox="-42 0 444 218" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Özkaynakcı Evi" style="width:100%;max-width:420px;display:block;margin:auto"><g fill="#f1d58a"><path transform="translate(-6.0 106) scale(0.04688 -0.04688)" d="M764 92Q955 92 1079.5 253.0Q1204 414 1268 745Q1332 1077 1270.5 1238.0Q1209 1399 1018 1399Q828 1399 703.0 1236.5Q578 1074 514 745Q450 417 512.0 254.5Q574 92 764 92ZM740 -29Q363 -29 189.5 177.0Q16 383 86.0 745.0Q156 1107 411.0 1313.5Q666 1520 1042 1520Q1419 1520 1592.5 1314.0Q1766 1108 1696 745Q1626 383 1371.0 177.0Q1116 -29 740 -29ZM842 1879Q894 1923 954 1923Q1013 1923 1048 1879Q1083 1836 1071.0 1776.0Q1059 1716 1008 1673Q958 1630 898.0 1630.0Q838 1630 802.0 1673.0Q766 1716 778.0 1776.0Q790 1836 842 1879ZM1289 1879Q1340 1923 1400.0 1923.0Q1460 1923 1496 1879Q1532 1836 1520.0 1776.0Q1508 1716 1456.0 1673.0Q1404 1630 1344.0 1630.0Q1284 1630 1248 1673Q1213 1716 1225.0 1776.0Q1237 1836 1289 1879Z"/><path transform="translate(81.6 106) scale(0.01953 -0.01953)" d="M-68 0 -41 141 1086 1356H371L328 1133H191L261 1493H1557L1530 1352L413 137H1167L1207 346H1344L1277 0Z"/><path transform="translate(111.8 106) scale(0.01953 -0.01953)" d="M-48 0 -25 121H166L410 1372H219L242 1493H1010L987 1372H795L689 827L1428 1372H1268L1291 1493H1848L1825 1372H1626L1000 911L1575 121H1722L1699 0H1193L669 725L551 121H743L720 0Z"/><path transform="translate(147.5 106) scale(0.01953 -0.01953)" d="M-160 0 -137 121H-15L814 1493H1053L1349 121H1491L1468 0H769L792 121H938L875 426H314L129 121H307L284 0ZM386 547H849L730 1118Z"/><path transform="translate(179.6 106) scale(0.01953 -0.01953)" d="M207 0 230 121H431L528 618L231 1372H104L127 1493H843L820 1372H654L879 803L1324 1372H1175L1198 1493H1626L1603 1372H1476L925 670L818 121H1019L996 0Z"/><path transform="translate(209.1 106) scale(0.01953 -0.01953)" d="M-54 0 -31 121H160L404 1372H213L236 1493H703L1399 436L1581 1372H1391L1414 1493H1936L1913 1372H1722L1455 0H1193L488 1079L301 121H491L468 0Z"/><path transform="translate(246.7 106) scale(0.01953 -0.01953)" d="M-160 0 -137 121H-15L814 1493H1053L1349 121H1491L1468 0H769L792 121H938L875 426H314L129 121H307L284 0ZM386 547H849L730 1118Z"/><path transform="translate(278.7 106) scale(0.01953 -0.01953)" d="M-48 0 -25 121H166L410 1372H219L242 1493H1010L987 1372H795L689 827L1428 1372H1268L1291 1493H1848L1825 1372H1626L1000 911L1575 121H1722L1699 0H1193L669 725L551 121H743L720 0Z"/><path transform="translate(314.5 106) scale(0.01953 -0.01953)" d="M1464 426Q1360 195 1185.0 83.0Q1010 -29 752 -29Q374 -29 195.5 179.5Q17 388 86 745Q155 1103 415.5 1311.5Q676 1520 1054 1520Q1187 1520 1324.5 1488.0Q1462 1456 1610 1391L1539 1024H1412Q1410 1212 1325.0 1305.5Q1240 1399 1071 1399Q853 1399 716.0 1238.5Q579 1078 514.0 745.0Q449 412 524.0 252.0Q599 92 819 92Q968 92 1078.5 175.0Q1189 258 1265 426Z"/><path transform="translate(347.3 106) scale(0.01953 -0.01953)" d="M-48 0 -25 121H166L410 1372H219L242 1493H1010L987 1372H795L551 121H743L720 0Z"/><path transform="translate(132.7 180) scale(0.03711 -0.03711)" d="M-48 0 -25 121H166L410 1372H219L242 1493H1584L1516 1141H1378L1419 1356H791L698 877H1089L1126 1067H1263L1163 551H1026L1063 741H672L555 137H1202L1243 352H1380L1312 0Z"/><path transform="translate(194.6 180) scale(0.01953 -0.01953)" d="M1763 1493 1740 1372H1615L785 0H547L251 1372H110L133 1493H833L810 1372H665L875 383L1474 1372H1296L1319 1493Z"/><path transform="translate(228.6 180) scale(0.01953 -0.01953)" d="M-49 0 -26 121H165L409 1372H218L241 1493H1009L986 1372H794L550 121H742L719 0ZM607 1879Q658 1923 718.0 1923.0Q778 1923 814 1879Q849 1836 837.0 1776.0Q825 1716 773 1673Q722 1630 662.0 1630.0Q602 1630 566 1673Q531 1716 543.0 1776.0Q555 1836 607 1879Z"/></g><g fill="none" stroke="#f1d58a" stroke-linecap="round">
+<path stroke-width="3.2" d="M23.955078125 112 C-12.044921875 136 -30.044921875 92 -4.044921875 84 C15.955078125 80 11.955078125 106 -3.044921875 101"/>
+<path stroke-width="2.4" d="M39.955078125 34 C83.955078125 -2 163.955078125 58 307.044921875 48 C357.044921875 40 379.044921875 56 363.044921875 66 C349.044921875 74 343.044921875 54 359.044921875 54"/>
+<path stroke-width="3" d="M158.6630859375 186 C112.6630859375 212 54.6630859375 192 70.6630859375 170 C84.6630859375 154 104.6630859375 176 88.6630859375 181"/>
+<path stroke-width="2.4" d="M156.6630859375 186 C222.6630859375 214 258.3369140625 176 294.3369140625 188 C318.3369140625 198 300.3369140625 214 290.3369140625 201"/>
+</g></svg><small>AKŞAM MENÜSÜ</small></h1><div style="text-align:center"><button id="reload">↻</button> <button id="edit">✏️ Düzenle</button></div></header>
 <p id="status"></p><div id="list"></div><button id="save" hidden>Kaydet</button>
 <p id="help">Tarif için yemeğin adına dokunun. Fotoğraflar: Wikipedia (temsilîdir).</p><div id="lists"></div>
 <script>
 const FILE='https://github.com/ozkaynakcicem-cyber/gunluk/edit/main/menu.txt';
 const $=id=>document.getElementById(id);
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-const KINDS=['🥣 Çorba','🍽️ Ana yemek','🥗 Ara yemek'];
+const KINDS=['Çorba','Ana yemek','Ara yemek'],IT=['Zuppa','Secondo','Contorno'];
 const IDEAS=[['Mercimek çorbası','Ezogelin çorbası','Yayla çorbası','Domates çorbası','Tarhana çorbası','Tavuk suyu çorbası'],
 ['Kuru fasulye, pilav','Zeytinyağlı fasulye','Fırında tavuk','Köfte, patates','Fırında balık','Karnıyarık','Mantı','Etli nohut','İzmir köfte','Tavuk sote'],
 ['Cacık','Yoğurt','Mevsim salata','Çoban salata','Turşu','Roka salatası','Humus','Zeytinyağlı barbunya']];
@@ -77,7 +112,7 @@ function render(){
     if(holiday(k)){c.append(el('div','line','🎉 Resmî Tatil · '+holiday(k)));return c}
     KINDS.forEach((n,i)=>{
       const row=el('div','line'),v=(menu[k]||[])[i]||'';
-      row.append(el('span','',n));
+      const lab=el('span','',n);lab.append(el('small','',IT[i]));row.append(lab);
       if(editing){
         const x=el('input');x.value=v;x.placeholder='Seç veya yaz';x.setAttribute('list','l'+i);x.dataset.k=k;x.dataset.i=i;row.append(x);
       }else if(v){
