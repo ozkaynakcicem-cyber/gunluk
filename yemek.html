@@ -54,6 +54,9 @@ p{color:#d9cfb4}
 input{background:#fff;color:#3a2a1e}
 .sug{display:flex;flex-wrap:wrap;gap:6px;max-height:168px;overflow-y:auto;padding:4px 0 8px}
 .sug button{color:#3a2a1e;background:#f1e4c2;font-size:15px;padding:7px 12px}
+.zoom{position:fixed;inset:0;z-index:9;background:#000d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;color:#fff;font-size:22px;text-align:center}
+.zoom img{width:100%;max-width:500px;max-height:70vh;object-fit:contain;border-radius:14px}
+.zoom small{font-size:13px;opacity:.7}
 </style></head><body>
 <header><h1 style="width:100%"><svg viewBox="-42 0 444 218" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Özkaynakcı Evi" style="width:100%;max-width:420px;display:block;margin:auto"><g fill="#f1d58a"><path transform="translate(-6.0 106) scale(0.04688 -0.04688)" d="M764 92Q955 92 1079.5 253.0Q1204 414 1268 745Q1332 1077 1270.5 1238.0Q1209 1399 1018 1399Q828 1399 703.0 1236.5Q578 1074 514 745Q450 417 512.0 254.5Q574 92 764 92ZM740 -29Q363 -29 189.5 177.0Q16 383 86.0 745.0Q156 1107 411.0 1313.5Q666 1520 1042 1520Q1419 1520 1592.5 1314.0Q1766 1108 1696 745Q1626 383 1371.0 177.0Q1116 -29 740 -29ZM842 1879Q894 1923 954 1923Q1013 1923 1048 1879Q1083 1836 1071.0 1776.0Q1059 1716 1008 1673Q958 1630 898.0 1630.0Q838 1630 802.0 1673.0Q766 1716 778.0 1776.0Q790 1836 842 1879ZM1289 1879Q1340 1923 1400.0 1923.0Q1460 1923 1496 1879Q1532 1836 1520.0 1776.0Q1508 1716 1456.0 1673.0Q1404 1630 1344.0 1630.0Q1284 1630 1248 1673Q1213 1716 1225.0 1776.0Q1237 1836 1289 1879Z"/><path transform="translate(81.6 106) scale(0.01953 -0.01953)" d="M-68 0 -41 141 1086 1356H371L328 1133H191L261 1493H1557L1530 1352L413 137H1167L1207 346H1344L1277 0Z"/><path transform="translate(111.8 106) scale(0.01953 -0.01953)" d="M-48 0 -25 121H166L410 1372H219L242 1493H1010L987 1372H795L689 827L1428 1372H1268L1291 1493H1848L1825 1372H1626L1000 911L1575 121H1722L1699 0H1193L669 725L551 121H743L720 0Z"/><path transform="translate(147.5 106) scale(0.01953 -0.01953)" d="M-160 0 -137 121H-15L814 1493H1053L1349 121H1491L1468 0H769L792 121H938L875 426H314L129 121H307L284 0ZM386 547H849L730 1118Z"/><path transform="translate(179.6 106) scale(0.01953 -0.01953)" d="M207 0 230 121H431L528 618L231 1372H104L127 1493H843L820 1372H654L879 803L1324 1372H1175L1198 1493H1626L1603 1372H1476L925 670L818 121H1019L996 0Z"/><path transform="translate(209.1 106) scale(0.01953 -0.01953)" d="M-54 0 -31 121H160L404 1372H213L236 1493H703L1399 436L1581 1372H1391L1414 1493H1936L1913 1372H1722L1455 0H1193L488 1079L301 121H491L468 0Z"/><path transform="translate(246.7 106) scale(0.01953 -0.01953)" d="M-160 0 -137 121H-15L814 1493H1053L1349 121H1491L1468 0H769L792 121H938L875 426H314L129 121H307L284 0ZM386 547H849L730 1118Z"/><path transform="translate(278.7 106) scale(0.01953 -0.01953)" d="M-48 0 -25 121H166L410 1372H219L242 1493H1010L987 1372H795L689 827L1428 1372H1268L1291 1493H1848L1825 1372H1626L1000 911L1575 121H1722L1699 0H1193L669 725L551 121H743L720 0Z"/><path transform="translate(314.5 106) scale(0.01953 -0.01953)" d="M1464 426Q1360 195 1185.0 83.0Q1010 -29 752 -29Q374 -29 195.5 179.5Q17 388 86 745Q155 1103 415.5 1311.5Q676 1520 1054 1520Q1187 1520 1324.5 1488.0Q1462 1456 1610 1391L1539 1024H1412Q1410 1212 1325.0 1305.5Q1240 1399 1071 1399Q853 1399 716.0 1238.5Q579 1078 514.0 745.0Q449 412 524.0 252.0Q599 92 819 92Q968 92 1078.5 175.0Q1189 258 1265 426Z"/><path transform="translate(347.3 106) scale(0.01953 -0.01953)" d="M-48 0 -25 121H166L410 1372H219L242 1493H1010L987 1372H795L551 121H743L720 0Z"/><path transform="translate(132.7 180) scale(0.03711 -0.03711)" d="M-48 0 -25 121H166L410 1372H219L242 1493H1584L1516 1141H1378L1419 1356H791L698 877H1089L1126 1067H1263L1163 551H1026L1063 741H672L555 137H1202L1243 352H1380L1312 0Z"/><path transform="translate(194.6 180) scale(0.01953 -0.01953)" d="M1763 1493 1740 1372H1615L785 0H547L251 1372H110L133 1493H833L810 1372H665L875 383L1474 1372H1296L1319 1493Z"/><path transform="translate(228.6 180) scale(0.01953 -0.01953)" d="M-49 0 -26 121H165L409 1372H218L241 1493H1009L986 1372H794L550 121H742L719 0ZM607 1879Q658 1923 718.0 1923.0Q778 1923 814 1879Q849 1836 837.0 1776.0Q825 1716 773 1673Q722 1630 662.0 1630.0Q602 1630 566 1673Q531 1716 543.0 1776.0Q555 1836 607 1879Z"/></g><g fill="none" stroke="#f1d58a" stroke-linecap="round">
 <path stroke-width="3.2" d="M23.955078125 112 C-12.044921875 136 -30.044921875 92 -4.044921875 84 C15.955078125 80 11.955078125 106 -3.044921875 101"/>
@@ -91,6 +94,13 @@ function suggest(x){
 const HOL={'01.01':'Yılbaşı','23.04':'Ulusal Egemenlik ve Çocuk Bayramı','01.05':'Emek ve Dayanışma Günü','19.05':'Atatürk’ü Anma, Gençlik ve Spor Bayramı','15.07':'Demokrasi ve Millî Birlik Günü','30.08':'Zafer Bayramı','29.10':'Cumhuriyet Bayramı','09.03.2027':'Ramazan Bayramı','10.03.2027':'Ramazan Bayramı','11.03.2027':'Ramazan Bayramı','16.05.2027':'Kurban Bayramı','17.05.2027':'Kurban Bayramı','18.05.2027':'Kurban Bayramı','19.05.2027':'Kurban Bayramı'};
 const two=n=>String(n).padStart(2,'0'),key=d=>two(d.getDate())+'.'+two(d.getMonth()+1)+'.'+d.getFullYear();
 const holiday=k=>HOL[k]||HOL[k.slice(0,5)];
+function zoom(src,name){
+  const o=el('div','zoom'),i=el('img');
+  i.alt=name;i.src=src.replace(/\/\d+px-/,'/500px-');
+  i.onerror=()=>{i.onerror=null;i.src=src};
+  o.append(i,el('div','',name),el('small','','Kapatmak için dokunun'));
+  o.onclick=()=>o.remove();document.body.append(o);
+}
 function week(){
   const t=new Date();t.setHours(12,0,0,0);
   const g=t.getDay(),m=new Date(t);
@@ -136,7 +146,7 @@ function render(){
         const x=el('input');x.value=v;x.placeholder='Seç veya yaz';x.autocomplete='off';x.onfocus=x.oninput=()=>suggest(x);x.dataset.k=k;x.dataset.i=i;row.append(x);
       }else if(v){
         const a=el('a','',v);a.href='https://www.google.com/search?q='+encodeURIComponent(v+' tarifi');a.target='_blank';a.rel='noopener';row.append(a);
-        pic(v).then(src=>{if(!src)return;const m=el('img');m.src=src;m.alt=v;row.append(m)});
+        pic(v).then(src=>{if(!src)return;const m=el('img');m.src=src;m.alt=v;m.onclick=()=>zoom(src,v);row.append(m)});
       }else row.append(el('div','','—'));
       c.append(row);
     });
