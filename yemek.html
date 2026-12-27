@@ -59,7 +59,7 @@ input{background:#fff;color:#3a2a1e}
 <path stroke-width="3" d="M158.6630859375 186 C112.6630859375 212 54.6630859375 192 70.6630859375 170 C84.6630859375 154 104.6630859375 176 88.6630859375 181"/>
 <path stroke-width="2.4" d="M156.6630859375 186 C222.6630859375 214 258.3369140625 176 294.3369140625 188 C318.3369140625 198 300.3369140625 214 290.3369140625 201"/>
 </g></svg><small>AKŞAM MENÜSÜ</small></h1><div style="text-align:center"><button id="reload">↻</button> <button id="edit">✏️ Düzenle</button></div></header>
-<p id="status"></p><div id="list"></div><button id="save" hidden>Kaydet</button>
+<p id="status"></p><div style="text-align:center;margin-bottom:12px"><button id="next">Gelecek Hafta →</button></div><div id="list"></div><button id="save" hidden>Kaydet</button>
 <p id="help">Tarif için yemeğin adına dokunun. Fotoğraflar: Wikipedia (temsilîdir).</p><div id="lists"></div>
 <script>
 const FILE='https://github.com/ozkaynakcicem-cyber/gunluk/edit/main/menu.txt';
@@ -75,10 +75,10 @@ const holiday=k=>HOL[k]||HOL[k.slice(0,5)];
 function week(){
   const t=new Date();t.setHours(12,0,0,0);
   const g=t.getDay(),m=new Date(t);
-  m.setDate(t.getDate()+(g===0?1:g===6?2:1-g));
+  m.setDate(t.getDate()+(g===0?1:g===6?2:1-g)+off*7);
   return [0,1,2,3,4].map(i=>{const d=new Date(m);d.setDate(m.getDate()+i);return d});
 }
-let menu={},editing=false,ok=false;
+let off=0,menu={},editing=false,ok=false;
 const PICS={};
 const GENERIC=[['mercimek','Mercimek çorbası'],['ezogelin','Ezogelin çorbası'],['tarhana','Tarhana'],['yayla','Yayla çorbası'],['fasulye','Kuru fasulye'],['barbunya','Barbunya'],['köfte','Köfte'],['tavuk','Tavuk eti'],['balık','Balık'],['nohut','Nohut'],['pilav','Pilav'],['makarna','Makarna'],['salata','Salata'],['dolma','Dolma'],['sarma','Sarma'],['börek','Börek'],['kebap','Kebap'],['ıspanak','Ispanak'],['patlıcan','Patlıcan'],['domates','Domates çorbası'],['çorba','Çorba']];
 async function thumb(q){
@@ -123,7 +123,7 @@ function render(){
     });
     return c;
   }));
-  $('save').hidden=!editing;$('edit').textContent=editing?'Vazgeç':'✏️ Düzenle';
+  $('save').hidden=!editing;$('next').hidden=editing;$('next').textContent=off?'← Bu Hafta':'Gelecek Hafta →';$('edit').textContent=editing?'Vazgeç':'✏️ Düzenle';
 }
 async function load(){
   $('status').textContent='Yükleniyor…';
@@ -136,6 +136,7 @@ async function load(){
 }
 IDEAS.forEach((a,i)=>{const l=el('datalist');l.id='l'+i;a.forEach(v=>{const o=el('option');o.value=v;l.append(o)});$('lists').append(l)});
 $('reload').onclick=load;
+$('next').onclick=()=>{off=off?0:1;$('status').textContent='';render()};
 $('edit').onclick=()=>{if(!ok)return load();editing=!editing;$('status').textContent='';render()};
 $('save').onclick=async()=>{
   document.querySelectorAll('input').forEach(x=>{(menu[x.dataset.k]||=['','',''])[x.dataset.i]=x.value.replace(/\|/g,' ').trim()});
