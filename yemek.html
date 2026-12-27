@@ -16,7 +16,8 @@ button{border:0;background:var(--card);color:var(--accent);font:600 14px system-
 .today{color:#fff;background:linear-gradient(145deg,#3a7bfd,#5b3fd1)}
 .line{display:flex;gap:10px;padding:6px 0;align-items:center}
 .line span{flex:0 0 112px;font-size:14px;opacity:.7}
-.line a{color:inherit}
+.line a{color:inherit;flex:1}
+.line img{width:56px;height:56px;object-fit:cover;border-radius:12px}
 input{flex:1;min-width:0;font:16px system-ui;padding:8px;border-radius:10px;border:1px solid #8886;background:var(--card);color:var(--text)}
 p{color:var(--sub);font-size:14px;padding:6px 2px}
 #save{display:block;width:100%;padding:15px;background:#2457d6;color:#fff;font-size:17px}
@@ -24,7 +25,7 @@ p{color:var(--sub);font-size:14px;padding:6px 2px}
 </style></head><body>
 <header><h1>Akşam Yemeği</h1><div><button id="reload">↻</button> <button id="edit">✏️ Düzenle</button></div></header>
 <p id="status"></p><div id="list"></div><button id="save" hidden>Kaydet</button>
-<p id="help">Tarif için yemeğin adına dokunun.</p><div id="lists"></div>
+<p id="help">Tarif için yemeğin adına dokunun. Fotoğraflar: Wikipedia (temsilîdir).</p><div id="lists"></div>
 <script>
 const FILE='https://github.com/ozkaynakcicem-cyber/gunluk/edit/main/menu.txt';
 const $=id=>document.getElementById(id);
@@ -43,6 +44,13 @@ function week(){
   return [0,1,2,3,4].map(i=>{const d=new Date(m);d.setDate(m.getDate()+i);return d});
 }
 let menu={},editing=false,ok=false;
+const PICS={};
+function pic(name){
+  const t=name.split(',')[0].trim();
+  return PICS[t]||=fetch('https://tr.wikipedia.org/w/api.php?origin=*&action=query&format=json&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=160&titles='+encodeURIComponent(t.charAt(0).toLocaleUpperCase('tr')+t.slice(1)))
+    .then(r=>r.json()).then(j=>Object.values(j.query.pages)[0].thumbnail?.source)
+    .catch(()=>{delete PICS[t]});
+}
 function parse(text){
   const o={};
   for(const l of text.split('\n')){
@@ -64,6 +72,7 @@ function render(){
         const x=el('input');x.value=v;x.placeholder='Seç veya yaz';x.setAttribute('list','l'+i);x.dataset.k=k;x.dataset.i=i;row.append(x);
       }else if(v){
         const a=el('a','',v);a.href='https://www.google.com/search?q='+encodeURIComponent(v+' tarifi');a.target='_blank';a.rel='noopener';row.append(a);
+        pic(v).then(src=>{if(!src)return;const m=el('img');m.src=src;m.alt=v;row.append(m)});
       }else row.append(el('div','','—'));
       c.append(row);
     });
