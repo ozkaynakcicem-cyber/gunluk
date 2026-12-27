@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Günlük">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADvklEQVR4Xu3dUU7cQBAEUBNxo+RM5EzJmciZiNBGCAELdLzUTrff+wfGvUXZYxlzs93db/CWb8bCOcKBcFCnOdAc1GkONAd1mgPNQZ3mQHNQpznQHNRpDjQHdZoDzUGd5kBzUKc50BzUaQ40B3Wag7NuDz6bh7sf70/g5vdx/+jr5mh/8fZhGmTlyYHCsTMWzx2kTuaH44KZeG12SiaH40tjcYQiGbtbiSVj26I/K2lgcyRj8cKws8y05rhiMuZVyKhwXDcZJyus4VLmhGOdT2Wdlew0JByrfR6rref/TAjHmp/EmqsqaR+OlT+Dldf2Gb3Dsf7011/hOxqHo8vcu6zzta7h6DXxXqt90jUcBLQMR8dfxI5r7heOjlNuevO0XziIaRaOvrXRsTyahYMk4eCsTuHofk5pd2bpFA7C2oRjRm30Ko824SBPOBhxQUqY5qB5c0y6Gm10Tao5aN4cXIXmQHNQpznQHNRpDjQHdZoDzUFdj+YY9jqlbetxRD3CwVUIB645qNMc9G+OSdekXY5Fc9C/Obps/z7UpTa2TXMwozkIa3bN0aiT39Rr/c3CQVK/cPT65Xuu3cr7haPptqVdMuxWeE/L5mhXHh1ro3dzdJl4l3W+1rU5Ttaf+/ornHwTbOXpr7y2z+jdHCv3R/dk9L7mWPkWwoBkzAnHUtcfM5IxKhyL5GNMMqaF4+r5mJSMx2Fud/efuXBtJ/ymqGGxOJmwW3lT8tNK/qyksc3x5EsrZGos/t0jmHpaee2CKZmdiScHCsfJzogcJBaHa443fZiVQ6XhhcM1B583drfCfsLBWcKBcFCnOdAc1GkONAd1mgPNQZ3mQHNQpznQHNRpDjQHdZoDzUHdbf1L9nr49X3vtziqm59/koeePq1Ixh7h6UXDET62kZIzzIUjeVSzxSaZCwftCAe2stTlmiO8DRssNslcOB7fFJPdpo+UnGE0HPKxUzIZk1/7xH7p5qAR4cBWljrNgeagTnOgOajTHGgO6jxD2kn49nn6tBJ7immk8PSi4Qgf20jJGebCkTyq2WKTzIWDdoQDW1nqcs0R3oYNFptkLhyeEbyIWDKu8A8Ak8c2T3h6/hkPLkipi15z0Itw4LRCneZAc1CnOdAc1GkOzvIMaSfh2+fp5og9xTRSeHrRcISPbaTkDHPhSB7VbLFJ5sJBO8KB+xzU5ZojvA0bLDbJXDg8Q3oRsWR4hrSZZDK8h5T3RE8r9CIc2MpSpznQHNRpDjQHdZoDzUGd5kBzUKc50BzUaQ7O+gvGKNNQi1GlRAAAAABJRU5ErkJggg==">
+<title>Günlük</title>
+<style>
+:root{--bg:#eef1f7;--card:#fff;--text:#14171f;--sub:#687083;--line:#e8ebf2;--accent:#2457d6}
+@media(prefers-color-scheme:dark){:root{--bg:#0b0d12;--card:#171a22;--text:#f1f3f8;--sub:#98a0b3;--line:#262a35;--accent:#7ea6ff}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,system-ui,sans-serif;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 28px);max-width:600px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+h1{font-size:30px;letter-spacing:-.5px}
+button{border:0;background:var(--card);color:var(--accent);font:600 14px -apple-system,system-ui,sans-serif;padding:9px 15px;border-radius:99px;box-shadow:0 2px 8px #0000001a}
+h2{font-size:20px;margin:26px 2px 10px}
+.card{background:var(--card);border-radius:20px;padding:4px 16px;box-shadow:0 4px 18px #1b2a550f}
+#weather{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:18px 12px 14px;color:#fff;background:linear-gradient(145deg,#3a7bfd,#5b3fd1)}
+#weather .msg{grid-column:1/-1;color:#fff}
+.today{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:0 8px 16px;margin-bottom:8px;border-bottom:1px solid #fff3}
+.today .big{font-size:56px;font-weight:300;line-height:1.05}
+.today .emoji{font-size:64px}
+.day{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px}
+.day .emoji{font-size:26px}
+.dim{opacity:.75;font-size:13px}
+a.news{display:flex;gap:12px;color:inherit;text-decoration:none;padding:13px 0;border-bottom:1px solid var(--line);font-weight:500}
+a.news:last-child{border:0}
+a.news::before{content:"";flex:0 0 4px;border-radius:4px;background:var(--mark)}
+#tr{--mark:#e5484d}#world{--mark:#12a594}
+#fx{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:none;box-shadow:none;padding:0}
+#fx .msg{grid-column:1/-1}
+.rate{background:var(--card);border-radius:18px;padding:14px;box-shadow:0 4px 18px #1b2a550f}
+.rate strong{display:block;font-size:22px;margin-top:4px}
+small,.msg{color:var(--sub);font-size:13px}
+.msg{display:block;padding:12px 0}
+</style>
+</head>
+<body>
+<header><h1>Günlük</h1><button id="refresh">↻ Yenile</button></header>
+<small id="time"></small>
+<h2>İstanbul Hava Durumu</h2><div class="card" id="weather"></div>
+<h2>Türkiye Haberleri</h2><div class="card" id="tr"></div>
+<h2>Dünyadan Haberler</h2><div class="card" id="world"></div>
+<h2>Döviz Kurları</h2><div class="card" id="fx"></div>
+<p class="msg">Hava: Open-Meteo · Haberler: NTV, TRT Haber · Kurlar (günlük): <a href="https://www.exchangerate-api.com" style="color:inherit">Rates By Exchange Rate API</a></p>
+<script>
+const $=id=>document.getElementById(id);
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+async function get(url,type){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);
+  try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error(r.status);return type==='text'?await r.text():await r.json()}
+  finally{clearTimeout(t)}
+}
+function icon(c){return c===0?'☀️':c<=2?'🌤️':c===3?'☁️':c<=48?'🌫️':c<=67?'🌧️':c<=77?'❄️':c<=82?'🌦️':c<=86?'🌨️':'⛈️'}
+async function weather(){
+  const d=(await get('https://api.open-meteo.com/v1/forecast?latitude=41.01&longitude=28.98&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FIstanbul&forecast_days=5')).daily;
+  const max=i=>Math.round(d.temperature_2m_max[i])+'°',min=i=>Math.round(d.temperature_2m_min[i])+'°';
+  const rain=i=>d.precipitation_probability_max[i]==null?'':'💧 %'+d.precipitation_probability_max[i];
+  const top=el('div','today'),info=el('div');
+  info.append(el('div','','Bugün'),el('div','big',max(0)),el('div','dim','En düşük '+min(0)+'  '+rain(0)));
+  top.append(info,el('span','emoji',icon(d.weather_code[0])));
+  return [top,...d.time.slice(1).map((day,n)=>{
+    const i=n+1,c=el('div','day');
+    c.append(el('span','',new Date(day+'T12:00').toLocaleDateString('tr-TR',{weekday:'short'})),
+      el('span','emoji',icon(d.weather_code[i])),el('strong','',max(i)),el('span','dim',min(i)),el('span','dim',rain(i)));
+    return c;
+  })];
+}
+async function readFeed(url){
+  try{
+    const j=await get('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(url));
+    if(j.status==='ok'&&j.items.length)return j.items.map(x=>({title:x.title,link:x.link}));
+  }catch(e){}
+  const xml=new DOMParser().parseFromString(await get('https://api.allorigins.win/raw?url='+encodeURIComponent(url),'text'),'text/xml');
+  const items=[...xml.querySelectorAll('item,entry')].map(n=>{
+    const l=n.querySelector('link');
+    return {title:(n.querySelector('title')||{}).textContent,link:l&&(l.getAttribute('href')||l.textContent.trim())};
+  });
+  if(!items.length)throw new Error('boş');
+  return items;
+}
+async function news(urls){
+  for(const u of urls){
+    try{
+      return (await readFeed(u)).slice(0,6).map(x=>{
+        const t=new DOMParser().parseFromString(x.title||'','text/html').body.textContent;
+        const a=el('a','news',t);
+        if(/^https?:/.test(x.link)){a.href=x.link;a.target='_blank';a.rel='noopener'}
+        return a;
+      });
+    }catch(e){}
+  }
+  throw new Error('kaynak yok');
+}
+async function fx(){
+  const r=(await get('https://open.er-api.com/v6/latest/USD')).rates;
+  return [['USD','🇺🇸 Dolar'],['EUR','🇪🇺 Euro'],['GBP','🇬🇧 Sterlin'],['CHF','🇨🇭 Frank']].map(([k,n])=>{
+    const row=el('div','rate');
+    row.append(el('span','',n),el('strong','',(r.TRY/r[k]).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₺'));
+    return row;
+  });
+}
+async function fill(id,job){
+  $(id).replaceChildren(el('span','msg','Yükleniyor…'));
+  try{$(id).replaceChildren(...await job())}
+  catch(e){$(id).replaceChildren(el('span','msg','Alınamadı. Yenile’ye dokunun.'))}
+}
+let last=0;
+function load(){
+  last=Date.now();
+  $('time').textContent='Son yenileme: '+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+  fill('weather',weather);
+  fill('tr',()=>news(['https://www.ntv.com.tr/turkiye.rss','https://www.trthaber.com/turkiye_articles.rss']));
+  fill('world',()=>news(['https://www.ntv.com.tr/dunya.rss','https://www.trthaber.com/dunya_articles.rss']));
+  fill('fx',fx);
+}
+$('refresh').onclick=load;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>6e5)load()});
+load();
+</script>
+</body>
+</html>
