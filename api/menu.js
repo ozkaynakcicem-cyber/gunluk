@@ -1,7 +1,14 @@
 const { timingSafeEqual, createHash } = require('crypto');
 
-const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+// Vercel may add a custom prefix to these names (e.g. STORAGE_KV_REST_API_URL)
+const env = (...ends) => {
+  for (const end of ends) {
+    const name = Object.keys(process.env).find(k => k.endsWith(end));
+    if (name && process.env[name]) return process.env[name];
+  }
+};
+const URL_ = env('KV_REST_API_URL', 'UPSTASH_REDIS_REST_URL');
+const TOKEN = env('KV_REST_API_TOKEN', 'UPSTASH_REDIS_REST_TOKEN');
 const KEY = 'yemek-menu';
 
 async function redis(command) {
@@ -19,7 +26,12 @@ const hash = s => createHash('sha256').update(String(s)).digest();
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
-  if (!URL_ || !TOKEN || !process.env.ADMIN_SIFRE) return res.status(503).json({ error: 'kurulmadi' });
+  if (!URL_ || !TOKEN || !process.env.ADMIN_SIFRE) {
+    return res.status(503).json({
+      veritabani: URL_ && TOKEN ? 'tamam' : 'eksik',
+      sifre: process.env.ADMIN_SIFRE ? 'tamam' : 'eksik',
+    });
+  }
   try {
     if (req.method === 'GET') {
       // one hash field per day, so saving one week never overwrites another
