@@ -153,15 +153,28 @@ function render(){
     });
     return c;
   }));
-  $('save').hidden=!editing;$('reload').hidden=editing;$('prev').hidden=editing||off<0;$('next').hidden=editing||off>0;$('next').textContent=off<0?'Bu Hafta →':'Gelecek Hafta →';$('prev').textContent=off>0?'← Bu Hafta':'← Geçen Hafta';$('edit').textContent=editing?'Vazgeç':'✏️ Düzenle';
+  $('save').hidden=!editing;$('edit').hidden=!ADMIN;$('reload').hidden=editing;$('prev').hidden=editing||off<0;$('next').hidden=editing||off>0;$('next').textContent=off<0?'Bu Hafta →':'Gelecek Hafta →';$('prev').textContent=off>0?'← Bu Hafta':'← Geçen Hafta';$('edit').textContent=editing?'Vazgeç':'✏️ Düzenle';
+}
+let db=false;
+const PAGES=location.hostname.endsWith('github.io');
+const ADMIN=PAGES||location.pathname.startsWith('/admin');
+async function fromFile(){
+  const r=await fetch('/'+(PAGES?location.pathname.split('/')[1]+'/':'')+'menu.txt?x='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw 0;
+  return parse(await r.text());
 }
 async function load(){
   $('status').textContent='Yükleniyor…';
   try{
-    const r=await fetch('menu.txt?x='+Date.now(),{cache:'no-store'});
-    if(!r.ok)throw 0;
-    menu=parse(await r.text());ok=true;$('status').textContent='';
-  }catch(e){$('status').textContent='Liste alınamadı. Sayfayı Güncelle’ye dokunun.'}
+    const r=PAGES?null:await fetch('/api/menu',{cache:'no-store'});
+    if(!r||r.status===404||r.status===503){db=false;menu=await fromFile()}
+    else{
+      if(!r.ok)throw 0;
+      const saved=(await r.json()).menu;
+      db=true;menu={...await fromFile().catch(()=>({})),...saved};
+    }
+    ok=true;$('status').textContent='';
+  }catch(e){ok=false;$('status').textContent='Liste alınamadı. Sayfayı Güncelle’ye dokunun.'}
   if(!editing)render();
 }
 IDEAS.push(IDEAS[2]);
@@ -170,6 +183,21 @@ $('prev').onclick=()=>{off--;$('status').textContent='';render()};
 $('next').onclick=()=>{off++;$('status').textContent='';render()};
 $('edit').onclick=()=>{if(!ok)return load();editing=!editing;$('status').textContent='';render()};
 $('save').onclick=async()=>{
+  if(db){
+    const days={};
+    document.querySelectorAll('input').forEach(x=>{(days[x.dataset.k]||=['','','',''])[x.dataset.i]=x.value.trim()});
+    let sifre='';try{sifre=localStorage.getItem('sifre')||''}catch(e){}
+    sifre=sifre||prompt('Yönetici şifresi');
+    if(!sifre)return;
+    $('save').disabled=true;
+    try{
+      const r=await fetch('/api/menu',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sifre,menu:days})});
+      if(r.status===401){try{localStorage.removeItem('sifre')}catch(e){}$('status').textContent='Şifre yanlış. Tekrar Kaydet’e dokunun.'}
+      else if(!r.ok)throw 0;
+      else{try{localStorage.setItem('sifre',sifre)}catch(e){}Object.assign(menu,days);editing=false;render();$('status').textContent='✅ Kaydedildi, herkes görebilir.'}
+    }catch(e){$('status').textContent='Kaydedilemedi. İnternetinizi kontrol edip tekrar deneyin.'}
+    $('save').disabled=false;scrollTo(0,0);return;
+  }
   document.querySelectorAll('input').forEach(x=>{(menu[x.dataset.k]||=['','','',''])[x.dataset.i]=x.value.replace(/\|/g,' ').trim()});
   const sort=k=>k.split('.').reverse().join('');
   const text=Object.keys(menu).sort((a,b)=>sort(a).localeCompare(sort(b))).map(k=>[k,...menu[k]].join(' | ')).join('\n')+'\n';
